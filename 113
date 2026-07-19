@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le 113 - Restaurant à Gourbeyre</title>
+    <!-- Police moderne et lisible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Réinitialisation globale */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #1a1d20; /* Fond anthracite très moderne */
+            color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        /* --- En-tête / Navigation --- */
+        header {
+            background-color: #ffffff;
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background-color: #111;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: 2px solid #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Menu burger moderne et arrondi */
+        .burger-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .burger-line {
+            width: 28px;
+            height: 3px;
+            background-color: #111;
+            border-radius: 4px;
+        }
+
+        /* --- Conteneur Principal --- */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- Sections de contenu (Cartes arrondies) --- */
+        .section-card {
+            background-color: #24282c; /* Fond de carte légèrement plus clair pour le relief */
+            border-radius: 24px; /* Coins parfaitement arrondis */
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #2c3238, #1e2226);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #ffffff;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Petite ligne décorative arrondie sous les titres */
+        h2::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 4px;
+            background: #4f46e5; /* Accentuation discrète */
+            border-radius: 2px;
+            margin-top: 8px;
+        }
+
+        p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        /* --- Images Arrondies --- */
+        .image-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .restaurant-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 18px; /* Coins de l'image adoucis */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .restaurant-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- Section Horaires --- */
+        .hours-section {
+            text-align: center;
+            background: linear-gradient(135deg, #24282c, #1b1e22);
+        }
+
+        /* --- Formulaire Moderne --- */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #94a3b8;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background-color: #1a1d20;
+            border: 1px solid #3f4750;
+            border-radius: 14px; /* Formulaires aux coins doux */
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Bouton Envoyer très propre et arrondi */
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background-color: #ffffff;
+            color: #111111;
+            border: none;
+            border-radius: 14px; /* Bouton arrondi */
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-submit:hover {
+            background-color: #e2e8f0;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        /* --- Section Plan / Map --- */
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #2e343a;
+            border-radius: 18px; /* Plan arrondi */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            border: 1px dashed #4e5761;
+            /* Note : En production, vous pourrez remplacer ce bloc par votre iframe Mapbox/Google Maps en lui appliquant la classe style="border-radius: 18px;" */
+        }
+
+        .info-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .info-list li {
+            margin-bottom: 10px;
+            color: #cbd5e1;
+        }
+
+        .info-list strong {
+            color: #ffffff;
+        }
+
+        /* Étoiles d'évaluation */
+        .rating {
+            font-size: 1.5rem;
+            color: #ffb703;
+            margin: 15px 0 5px 0;
+        }
+
+        .vote-count {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* --- Pied de page --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+            border-top: 1px solid #24282c;
+        }
+
+        /* --- Bouton Flottant (Widget Message) --- */
+        .floating-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            background-color: #38bdf8; /* Couleur du widget de votre vidéo */
+            border-radius: 50%; /* Entièrement rond */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.4);
+            cursor: pointer;
+            transition: transform 0.2s;
+            z-index: 999;
+        }
+
+        .floating-widget:hover {
+            transform: scale(1.05);
+        }
+
+        .widget-icon {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de Navigation Moderne -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-circle">113</div>
+        </div>
+        <div class="burger-menu">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+        </div>
+    </header>
+
+    <!-- Corps de la Page -->
+    <div class="container">
+
+        <!-- Section Bienvenue -->
+        <section class="section-card hero-section">
+            <h1>Bienvenue chez Le 113</h1>
+            <p>Découvrez la délicieuse cuisine de notre restaurant situé au cœur de Gourbeyre, Guadeloupe.</p>
+        </section>
+
+        <!-- Section À Propos -->
+        <section class="section-card">
+            <h2>À propos de nous</h2>
+            <p>Le 113 est fier de vous offrir une expérience culinaire inoubliable avec des ingrédients frais et locaux. Notre équipe talentueuse est dédiée à faire de chaque repas un moment d'exception.</p>
+            
+            <div class="image-gallery">
+                <!-- Remplacer les src par vos vrais liens d'images une fois en ligne -->
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Intérieur Le 113" class="restaurant-img">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80" alt="Salle de restauration" class="restaurant-img">
+            </div>
+        </section>
+
+        <!-- Section Déjeuners -->
+        <section class="section-card">
+            <h2>Déjeuners savoureux</h2>
+            <p>Rejoignez-nous pour un déjeuner plein de saveurs, parfait pour une pause méritée.</p>
+        </section>
+
+        <!-- Section Horaires -->
+        <section class="section-card hours-section">
+            <h2>HORAIRES</h2>
+            <p>Nous vous accueillons avec plaisir durant nos heures d'ouverture.</p>
+        </section>
+
+        <!-- Section Contact & Formulaire -->
+        <section class="section-card">
+            <h2>Contactez-nous</h2>
+            <form action="#" method="POST" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="name">Nom *</label>
+                    <input type="text" id="name" required placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label for="email">Adresse e-mail *</label>
+                    <input type="email" id="email" required placeholder="Votre adresse e-mail">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" rows="5" required placeholder="Votre message..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Envoyer le formulaire</button>
+            </form>
+        </section>
+
+        <!-- Section Localisation & Infos -->
+        <section class="section-card" style="text-align: center;">
+            <!-- Zone de la Carte stylisée avec coins arrondis -->
+            <div class="map-placeholder">
+                <span>📍 Carte Mapbox / Emplacement de Gourbeyre</span>
+            </div>
+
+            <h2>Nous trouver</h2>
+            <ul class="info-list">
+                <li><strong>Adresse :</strong> Le 113, Gourbeyre, Guadeloupe</li>
+                <li><strong>Téléphone :</strong> 0690..........</li>
+                <li><strong>Email :</strong> ........................</li>
+            </ul>
+
+            <!-- Système de Vote / Étoiles -->
+            <div class="rating">★★★★★</div>
+            <div class="vote-count">0 vote</div>
+        </section>
+
+    </div>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>© 2026 Le 113<br>Propulsé par votre créativité</p>
+    </footer>
+
+    <!-- Bouton Widget de Discussion Flottant -->
+    <div class="floating-widget">
+        <svg class="widget-icon" viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+        </svg>
+    </div>
+
+</body>
+</html>
